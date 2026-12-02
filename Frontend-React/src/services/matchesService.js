@@ -81,3 +81,11 @@ export async function obtenerMatchesConfirmados(perfilId) {
     })
     .filter(Boolean);
 }
+
+
+export async function cancelarMatchConfirmado(matchId) {
+  return consultarMatchesAPI(
+    `/matches/activos/${encodeURIComponent(matchId)}`,
+    { method: "DELETE" }
+  );
+}

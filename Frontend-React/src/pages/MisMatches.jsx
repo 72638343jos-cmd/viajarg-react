@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 
 import {
-  obtenerMatchesConfirmados
+  obtenerMatchesConfirmados,
+  cancelarMatchConfirmado
 } from "../services/matchesService.js";
 
 const AVATAR = "/assets/img/avatar-viajarg.svg";
@@ -29,7 +30,7 @@ function FilaDetalle({ titulo, contenido }) {
   );
 }
 
-function MatchConfirmadoCard({ match }) {
+function MatchConfirmadoCard({ match, onCancelar, cancelando }) {
   const [fotoAlternativa, setFotoAlternativa] = useState(false);
 
   const { viajero, telefono, compatibilidad } = match;
@@ -106,16 +107,27 @@ function MatchConfirmadoCard({ match }) {
       <div className="alert alert-success border border-success border-2 mb-0 fw-semibold small">
         📞 Teléfono: {telefono || "No disponible"}
       </div>
+
+      <button
+        type="button"
+        className="btn btn-outline-danger w-100 mt-3"
+        disabled={cancelando}
+        onClick={() => onCancelar(match)}
+      >
+        {cancelando ? "Cancelando..." : "Cancelar match"}
+      </button>
     </article>
   );
 }
 
-export default function MisMatches({ perfil }) {
+export default function MisMatches({ perfil, onDatosActualizados }) {
   const perfilId = perfil?.id || perfil?._id;
 
   const [matches, setMatches] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
+  const [cancelandoId, setCancelandoId] = useState(null);
 
   useEffect(() => {
     let activo = true;
@@ -150,6 +162,39 @@ export default function MisMatches({ perfil }) {
     };
   }, [perfilId]);
 
+  async function cancelar(match) {
+    const aceptar = window.confirm(
+      `¿Cancelar el match con ${match.viajero.nombre}? ` +
+      "Ambos perfiles volverán a estar disponibles."
+    );
+
+    if (!aceptar) return;
+
+    setCancelandoId(match.id);
+    setError("");
+    setAviso("");
+
+    try {
+      await cancelarMatchConfirmado(match.id);
+
+      setMatches((actuales) =>
+        actuales.filter((item) => item.id !== match.id)
+      );
+
+      setAviso("Match cancelado correctamente.");
+
+      if (typeof onDatosActualizados === "function") {
+        await onDatosActualizados();
+      } else {
+        window.location.reload();
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setCancelandoId(null);
+    }
+  }
+
   return (
     <section className="marco-filete rounded-4 p-4">
       <h2 className="h4 titulo-fileteado mb-1">
@@ -160,6 +205,12 @@ export default function MisMatches({ perfil }) {
         ¡Ya conectaron! Acá tenés acceso directo a su número
         de teléfono para charlar y coordinar el viaje.
       </p>
+
+      {aviso && (
+        <div className="alert alert-success" role="status">
+          {aviso}
+        </div>
+      )}
 
       {error && (
         <div className="alert alert-danger" role="alert">
@@ -180,7 +231,11 @@ export default function MisMatches({ perfil }) {
         <div className="row g-4">
           {matches.map((match) => (
             <div className="col-lg-6" key={match.id}>
-              <MatchConfirmadoCard match={match} />
+              <MatchConfirmadoCard
+                match={match}
+                onCancelar={cancelar}
+                cancelando={cancelandoId === match.id}
+              />
             </div>
           ))}
         </div>

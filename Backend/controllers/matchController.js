@@ -608,3 +608,50 @@ export async function retirarSolicitudEnviada(req, res) {
     });
   }
 }
+
+
+// Cancelar un match confirmado.
+// Solo uno de sus dos participantes puede hacerlo.
+export async function cancelarMatchConfirmado(req, res) {
+  try {
+    const id = String(req.params.id || "");
+    const perfilId = req.perfilId;
+
+    if (!perfilId) {
+      return res.status(401).json({
+        mensaje: "Debes iniciar sesion."
+      });
+    }
+
+    if (!/^[a-fA-F0-9]{24}$/.test(id)) {
+      return res.status(400).json({
+        mensaje: "Identificador de match invalido."
+      });
+    }
+
+    const eliminado = await Match.findOneAndDelete({
+      _id: id,
+      estado: "confirmado",
+      $or: [
+        { perfilOrigen: perfilId },
+        { perfilDestino: perfilId }
+      ]
+    });
+
+    if (!eliminado) {
+      return res.status(404).json({
+        mensaje: "No existe un match confirmado que puedas cancelar."
+      });
+    }
+
+    return res.status(200).json({
+      mensaje: "Match cancelado correctamente.",
+      matchId: id
+    });
+  } catch (error) {
+    console.error("Error al cancelar match:", error.message);
+    return res.status(500).json({
+      mensaje: "No se pudo cancelar el match."
+    });
+  }
+}

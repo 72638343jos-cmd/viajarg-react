@@ -9,7 +9,8 @@ import {
   toggleGuardado,
   listarGuardados,
   verSolicitudesEnviadas,
-  retirarSolicitudEnviada
+  retirarSolicitudEnviada,
+  cancelarMatchConfirmado
 } from "../controllers/matchController.js";
 
 import { verificarToken } from "../middlewares/authMiddleware.js";
@@ -66,6 +67,13 @@ router.delete(
   "/enviados/:id",
   verificarToken,
   retirarSolicitudEnviada
+);
+
+// Cancelar match confirmado
+router.delete(
+  "/activos/:id",
+  verificarToken,
+  cancelarMatchConfirmado
 );
 
 export default router;
