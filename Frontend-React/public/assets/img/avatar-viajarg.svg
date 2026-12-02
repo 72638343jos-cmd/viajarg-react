@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="680" height="720" viewBox="0 0 680 720">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f6ff"/>
+      <stop offset="1" stop-color="#a9d6f3"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="720" fill="url(#fondo)"/>
+  <circle cx="530" cy="125" r="60" fill="#f6b40e"/>
+  <path d="M0 470 L170 260 L315 450 L445 305 L680 510
+    V720 H0Z" fill="#83b6d5"/>
+  <path d="M0 555 L215 380 L365 540 L555 355 L680 495
+    V720 H0Z" fill="#477fa5"/>
+  <circle cx="340" cy="335" r="84" fill="#f7fbff"/>
+  <path d="M180 605 C180 490 255 442 340 442
+    C425 442 500 490 500 605Z" fill="#f7fbff"/>
+  <text x="340" y="675" text-anchor="middle"
+    font-family="Arial,sans-serif" font-size="26"
+    fill="#153f62">Foto no disponible</text>
+</svg>

@@ -1,0 +1,718 @@
+/* ============================================================================
+  INICIO: FUENTES Y VARIABLES DE ESTILO (FILETEADO PORTEÑO + BANDERA ARG)
+============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Work+Sans:wght@400;500;600;700&family=Yeseva+One&display=swap');
+
+:root {
+  --celeste-bandera: #74ACDF;
+  --celeste-intenso: #4A90E2;
+  --azul-patrio: #1E4E79;
+  --blanco-puro: #FFFFFF;
+  --crema-suave: #F8FBFF;
+  --dorado-sol: #F6B40E;
+  --dorado-viejo: #C68B00;
+  --tinta-oscura: #172536;
+}
+/* FIN: FUENTES Y VARIABLES DE ESTILO */
+
+/* ============================================================================
+  INICIO: ESTILOS GENERALES, LOGO, UTILIDADES Y MARCOS FILETEADOS
+============================================================================ */
+body {
+  font-family: 'Work Sans', sans-serif;
+  background-color: var(--crema-suave);
+  color: var(--tinta-oscura);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(116, 172, 223, 0.16) 0, transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(246, 180, 14, 0.14) 0, transparent 38%);
+}
+
+
+.logo-viajarg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Yeseva One', 'Playfair Display', serif;
+  font-size: 1.85rem;
+  color: var(--azul-patrio);
+  text-decoration: none;
+  cursor: pointer;
+  text-shadow: 1px 1px 0px var(--blanco-puro), 2px 2px 0px rgba(116, 172, 223, 0.55);
+}
+
+.logo-viajarg-sello {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--dorado-sol);
+  color: var(--tinta-oscura);
+  border: 2px solid var(--azul-patrio);
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin-left: 2px;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  box-shadow: 2px 2px 0px var(--celeste-bandera);
+}
+
+.titulo-fileteado {
+  font-family: 'Yeseva One', 'Playfair Display', serif;
+  color: var(--azul-patrio);
+  text-shadow: 2px 2px 0px var(--dorado-sol);
+}
+
+.subtitulo-porteno {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--azul-patrio);
+}
+
+.link-patrio {
+  color: var(--azul-patrio);
+}
+
+.saludo-patrio {
+  color: var(--azul-patrio);
+}
+
+.navbar-viajarg,
+.footer-viajarg {
+  border-color: var(--celeste-intenso) !important;
+}
+
+.alerta-aviso {
+  border-color: var(--celeste-intenso) !important;
+}
+
+.modal-header-celeste {
+  border-color: var(--celeste-bandera) !important;
+}
+
+.badge-dorado {
+  background-color: var(--dorado-sol);
+  color: var(--tinta-oscura);
+}
+
+.badge-contador {
+  background-color: var(--azul-patrio);
+  color: var(--blanco-puro);
+}
+
+.avatar-dorado {
+  width: 72px;
+  height: 72px;
+  border-color: var(--dorado-sol) !important;
+}
+
+.avatar-modal-resumen {
+  width: 60px;
+  height: 60px;
+  border-color: var(--dorado-sol) !important;
+}
+/* Columnas de bootstrap para width  */
+
+.avatar-match {
+  width: 68px;
+  height: 68px;
+  border-color: var(--dorado-sol) !important;
+}
+
+.avatar-solicitud {
+  width: 58px;
+  height: 58px;
+  border-color: var(--dorado-sol) !important;
+}
+
+.avatar-enviada {
+  width: 46px;
+  height: 46px;
+}
+
+.avatar-perfil-completo {
+  width: 88px;
+  height: 88px;
+  border-color: var(--dorado-sol) !important;
+}
+
+.foto-galeria-item {
+  width: 120px;
+  height: 96px;
+}
+
+.lista-scroll-checks {
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.lista-destinos-perfil {
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.svg-sol-relleno {
+  fill: var(--dorado-sol);
+}
+
+.svg-sol-borde {
+  stroke: var(--azul-patrio);
+  stroke-width: 2;
+}
+
+.svg-sol-borde-fin {
+  stroke: var(--azul-patrio);
+  stroke-width: 1.5;
+}
+
+.svg-sol-rayos {
+  stroke: var(--dorado-sol);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.svg-onda-celeste {
+  fill: none;
+  stroke: var(--celeste-intenso);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.guarda-patria {
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--celeste-bandera) 0px,
+    var(--celeste-bandera) 24px,
+    var(--blanco-puro) 24px,
+    var(--blanco-puro) 40px,
+    var(--dorado-sol) 40px,
+    var(--dorado-sol) 48px,
+    var(--blanco-puro) 48px,
+    var(--blanco-puro) 64px
+  );
+  border-bottom: 2px solid var(--azul-patrio);
+}
+
+.marco-filete {
+  background-color: var(--blanco-puro);
+  border: 3px solid var(--celeste-intenso) !important;
+  outline: 2px solid var(--dorado-sol);
+  outline-offset: -7px;
+  box-shadow: 6px 6px 0px rgba(116, 172, 223, 0.35);
+}
+
+.card-match-destacada {
+  border-color: var(--celeste-intenso);
+}
+/* FIN: ESTILOS GENERALES, LOGO, UTILIDADES Y MARCOS FILETEADOS */
+
+/* ============================================================================
+  INICIO: BARRA DE COMPATIBILIDAD BANDERA ARGENTINA Y CINTAS DE PERFIL
+============================================================================ */
+.etiqueta-porcentaje-afinidad {
+  color: var(--azul-patrio);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.barra-bandera-contenedor {
+  height: 20px;
+  background-color: #E2E8F0;
+  border: 2px solid var(--azul-patrio);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.barra-bandera-progreso {
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #74ACDF 0%,
+    #74ACDF 34%,
+    #FFFFFF 34%,
+    #FFFFFF 66%,
+    #74ACDF 66%,
+    #74ACDF 100%
+  );
+  transition: width 0.4s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barra-bandera-sol {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--dorado-sol);
+  border: 1.5px solid var(--dorado-viejo);
+  box-shadow: 0 0 3px rgba(246, 180, 14, 0.9);
+}
+
+.cinta-grupo {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  z-index: 3;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid var(--azul-patrio);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 2px 2px 0px var(--dorado-sol);
+}
+
+.cinta-mujeres {
+  background-color: #E0F2FE;
+  color: #0C4A6E;
+}
+
+.cinta-hombres {
+  background-color: #DBEAFE;
+  color: #1E3A8A;
+}
+
+.cinta-mixto {
+  background-color: #FEF3C7;
+  color: #78350F;
+}
+
+.cinta-match-ok {
+  background-color: #DCFCE7;
+  color: #14532D;
+}
+/* FIN: BARRA DE COMPATIBILIDAD BANDERA ARGENTINA Y CINTAS */
+
+/* ============================================================================
+  INICIO: CARD PRINCIPAL ESTILO TINDER CON FOTO PROTAGONISTA
+============================================================================ */
+.marco-foto-tinder {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid var(--dorado-sol);
+  box-shadow: 0 6px 16px rgba(23, 37, 54, 0.16);
+}
+
+.foto-principal-tinder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.overlay-nombre-edad-tinder {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 26px 14px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0) 0%,
+    rgba(15, 23, 42, 0.72) 55%,
+    rgba(15, 23, 42, 0.92) 100%
+  );
+  color: #FFFFFF;
+}
+
+.nombre-edad-tinder {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: #FFFFFF;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.chip-afinidad {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: #EFF6FF;
+  color: var(--azul-patrio);
+  border: 1px solid var(--celeste-bandera);
+}
+
+.caja-charla-match {
+  background-color: #ECFDF5;
+  border: 2px dashed #10B981;
+  color: #065F46;
+}
+
+.btn-celeste-oro {
+  background: linear-gradient(180deg, var(--celeste-bandera) 0%, var(--celeste-intenso) 100%);
+  color: var(--tinta-oscura);
+  border: 2px solid var(--azul-patrio);
+  box-shadow: 3px 3px 0px var(--dorado-sol);
+  font-weight: 700;
+}
+
+.btn-celeste-oro:hover {
+  background: linear-gradient(180deg, var(--dorado-sol) 0%, var(--dorado-viejo) 100%);
+  color: var(--tinta-oscura);
+  border-color: var(--azul-patrio);
+}
+
+.btn-guardar-viajero {
+  background-color: #FEF3C7;
+  color: #451A03;
+  border: 2px solid #D97706;
+  font-weight: 700;
+}
+
+.btn-guardar-viajero:hover {
+  background-color: #F6B40E;
+  color: #172536;
+  border-color: #1E4E79;
+}
+
+.btn-guardar-viajero.guardado-activo {
+  background-color: #F6B40E;
+  color: #172536;
+  border: 2px solid #1E4E79;
+  font-weight: 800;
+}
+/* FIN: CARD PRINCIPAL ESTILO TINDER CON FOTO PROTAGONISTA */
+
+/* ============================================================================
+  INICIO: PANEL DE DETALLE (UNA FILA POR CRITERIO)
+============================================================================ */
+.panel-detalle-card {
+  background-color: #F8FBFF;
+  border: 1px solid var(--celeste-bandera);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.detalle-seccion + .detalle-seccion {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--celeste-bandera);
+}
+
+.detalle-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--azul-patrio);
+}
+
+.leyenda-criterio {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #475569;
+}
+
+.lista-criterios,
+.lista-coincidencias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fila-criterio {
+  display: grid;
+  grid-template-columns: 20px 84px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(116, 172, 223, 0.3);
+}
+
+.fila-criterio.sin-marca {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+
+.fila-criterio:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.marca-criterio {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background-color: #E2E8F0;
+  color: #64748B;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fila-criterio-ok .marca-criterio {
+  background-color: #DCFCE7;
+  color: #14532D;
+}
+
+.etiqueta-criterio {
+  font-weight: 700;
+  color: var(--azul-patrio);
+}
+
+.valor-criterio {
+  overflow-wrap: anywhere;
+}
+
+.chip-afinidad.chip-coincide {
+  background-color: #DCFCE7;
+  border-color: #86EFAC;
+  color: #14532D;
+}
+
+.lista-coincidencias {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lista-coincidencias li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.3;
+}
+
+.lista-coincidencias li::before {
+  content: '✓';
+  flex: 0 0 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background-color: #DCFCE7;
+  color: #14532D;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* FIN: PANEL DE DETALLE */
+
+/* ============================================================================
+  INICIO: MODO OSCURO ("NOCHE PORTEÑA") CON ALTO CONTRASTE
+============================================================================ */
+body[data-tema="oscuro"] {
+  --crema-suave: #0F172A;
+  --blanco-puro: #1E293B;
+  --tinta-oscura: #F1F5F9;
+  --azul-patrio: #93C5FD;
+  background-color: var(--crema-suave);
+  color: var(--tinta-oscura);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(116, 172, 223, 0.12) 0, transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(246, 180, 14, 0.10) 0, transparent 38%);
+}
+
+body[data-tema="oscuro"] .bg-white,
+body[data-tema="oscuro"] .navbar,
+body[data-tema="oscuro"] footer,
+body[data-tema="oscuro"] .modal-content {
+  background-color: #1E293B !important;
+  color: #F1F5F9 !important;
+}
+
+body[data-tema="oscuro"] .bg-light {
+  background-color: #0F172A !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+
+body[data-tema="oscuro"] .text-muted,
+body[data-tema="oscuro"] .text-secondary {
+  color: #CBD5E1 !important;
+}
+
+body[data-tema="oscuro"] .form-control,
+body[data-tema="oscuro"] .form-select {
+  background-color: #0F172A;
+  color: #F1F5F9;
+  border-color: #475569;
+}
+
+body[data-tema="oscuro"] .form-control::placeholder {
+  color: #64748B;
+}
+
+body[data-tema="oscuro"] .etiqueta-porcentaje-afinidad {
+  color: #FDE047;
+  background-color: rgba(15, 23, 42, 0.75);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 224, 71, 0.45);
+}
+
+body[data-tema="oscuro"] .barra-bandera-contenedor {
+  background-color: #0F172A;
+  border-color: #93C5FD;
+}
+
+body[data-tema="oscuro"] .btn-guardar-viajero {
+  background-color: #334155;
+  color: #FDE68A;
+  border: 2px solid #F6B40E;
+}
+
+body[data-tema="oscuro"] .btn-guardar-viajero:hover {
+  background-color: #475569;
+  color: #FFFFFF;
+  border-color: #FDE047;
+}
+
+body[data-tema="oscuro"] .btn-guardar-viajero.guardado-activo {
+  background-color: #F6B40E;
+  color: #0F172A;
+  border: 2px solid #FFFFFF;
+}
+
+body[data-tema="oscuro"] .chip-afinidad {
+  background-color: #0F172A;
+  color: #93C5FD;
+  border-color: #3B82F6;
+}
+
+body[data-tema="oscuro"] .caja-charla-match {
+  background-color: #064E3B;
+  border-color: #34D399;
+  color: #ECFDF5;
+}
+
+body[data-tema="oscuro"] .logo-viajarg {
+  text-shadow: 1px 1px 0px #0F172A, 2px 2px 0px rgba(116, 172, 223, 0.35);
+}
+
+body[data-tema="oscuro"] .logo-viajarg-sello,
+body[data-tema="oscuro"] .btn-celeste-oro {
+  color: #172536;
+}
+
+body[data-tema="oscuro"] .titulo-fileteado {
+  text-shadow: 2px 2px 0px #0F172A;
+}
+
+body[data-tema="oscuro"] .panel-detalle-card {
+  background-color: #0F172A;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+body[data-tema="oscuro"] .fila-criterio,
+body[data-tema="oscuro"] .detalle-seccion + .detalle-seccion {
+  border-color: #334155;
+}
+
+body[data-tema="oscuro"] .marca-criterio {
+  background-color: #334155;
+  color: #CBD5E1;
+}
+
+body[data-tema="oscuro"] .fila-criterio-ok .marca-criterio,
+body[data-tema="oscuro"] .lista-coincidencias li::before {
+  background-color: #064E3B;
+  color: #A7F3D0;
+}
+
+body[data-tema="oscuro"] .chip-afinidad.chip-coincide {
+  background-color: #064E3B;
+  border-color: #047857;
+  color: #A7F3D0;
+}
+
+body[data-tema="oscuro"] .leyenda-criterio {
+  color: #94A3B8;
+}
+
+body[data-tema="oscuro"] .btn-close {
+  filter: invert(1);
+}
+/* FIN: MODO OSCURO ("NOCHE PORTEÑA") */
+
+/* ============================================================================
+  FONDO TURÍSTICO CON TRANSICIÓN FADE IN / FADE OUT
+============================================================================ */
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+.fondo-turistico {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #dbe7ef;
+}
+
+.fondo-turistico::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 251, 255, 0.48);
+}
+
+.fondo-turistico-imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 2.2s ease-in-out, transform 10s ease-out;
+}
+
+.fondo-turistico-imagen.activa {
+  opacity: 1;
+  transform: scale(1.09);
+}
+
+.creditos-fotograficos {
+  max-width: 950px;
+  margin-inline: auto;
+  color: #64748b;
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.creditos-fotograficos a {
+  color: var(--azul-patrio);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body[data-tema="oscuro"] .fondo-turistico::after {
+  background: rgba(7, 15, 29, 0.62);
+}
+
+body[data-tema="oscuro"] .creditos-fotograficos,
+body[data-tema="oscuro"] .creditos-fotograficos a {
+  color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo-turistico-imagen {
+    transition: none;
+    transform: none;
+  }
+}
